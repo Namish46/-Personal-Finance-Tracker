@@ -4,7 +4,8 @@ import com.example.finance_tracker.model.Entry;
 import com.example.finance_tracker.repository.EntryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import com.example.finance_tracker.dto.SummaryDTO;
+import java.util.List;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,6 +41,20 @@ public class EntryService {
     public void deleteEntry(Long id) {
         entryRepository.deleteById(id);
     }
+
+    public SummaryDTO getSummary() {
+        List<Entry> entries = entryRepository.findAll();
+        double totalIncome = entries.stream()
+                .filter(e -> e.getType().equalsIgnoreCase("income"))
+                .mapToDouble(Entry::getAmount)
+                .sum();
+        double totalExpense = entries.stream()
+                .filter(e -> e.getType().equalsIgnoreCase("expense"))
+                .mapToDouble(Entry::getAmount)
+                .sum();
+        return new SummaryDTO(totalIncome, totalExpense);
+    }
+
 
 
 }

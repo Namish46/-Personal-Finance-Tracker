@@ -4,7 +4,8 @@ import com.example.finance_tracker.model.Entry;
 import com.example.finance_tracker.service.EntryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
+import com.example.finance_tracker.dto.SummaryDTO;
+import java.util.List;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,6 +42,10 @@ public class EntryController {
     public String deleteEntry(@PathVariable Long id) {
         entryService.deleteEntry(id);
         return "Entry deleted successfully";
+    }
+    @GetMapping("/summary")
+    public SummaryDTO getSummary() {
+        return entryService.getSummary();
     }
 
 
